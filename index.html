@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中小企業M&A検定｜章別一問一答</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#202925; --muted:#545f59; --rule:#c8d0ca;
+  --paper:#fff; --ground:#f4f6f3; --accent:#254e74; --accent-bg:#edf3f8;
+  --good:#1d593b; --good-bg:#eaf4ed; --bad:#a3232a; --bad-bg:#fff1ed;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; color:var(--ink); background:var(--paper);
+  font:1rem/1.75 "Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,sans-serif;
+}
+button,select { font:inherit; color:inherit; }
+button:focus-visible, select:focus-visible, a:focus-visible, h2:focus-visible, h3:focus-visible {
+  outline:3px solid var(--accent); outline-offset:3px;
+}
+a { color:var(--accent); text-underline-offset:.2em; }
+header { border-bottom:1px solid var(--rule); }
+.top { max-width:71rem; margin:auto; padding:1.05rem clamp(1rem,4vw,2.5rem) .95rem; }
+.exam-name { margin:0; color:var(--muted); font-size:.875rem; }
+h1 { margin:.15rem 0 0; font-size:clamp(1.55rem,4vw,2rem); line-height:1.4; }
+.layout {
+  max-width:71rem; margin:auto; padding:2rem clamp(1rem,4vw,2.5rem);
+  display:grid; grid-template-columns:15rem minmax(0,1fr); gap:clamp(1.25rem,4vw,3rem);
+  align-items:start;
+}
+nav { padding-right:1.25rem; }
+.panel-top,.question-top,.actions { display:flex; justify-content:space-between; align-items:center; gap:.65rem; }
+.panel-top,.question-top { flex-wrap:wrap; }
+.panel-top h2 { font-size:1rem; margin:0; }
+.count,.question-top { font-size:.875rem; color:var(--muted); }
+progress { width:100%; height:.42rem; margin:.45rem 0 .7rem; accent-color:var(--accent); }
+.chapter-list { list-style:none; padding:0; margin:0; border-top:1px solid var(--rule); }
+.chapter-list li { border-bottom:1px solid var(--rule); }
+.chapter-list button {
+  display:flex; justify-content:space-between; align-items:center; text-align:left;
+  width:100%; min-height:3rem; gap:.35rem; padding:.4rem .45rem; border:0;
+  background:transparent; cursor:pointer;
+}
+.chapter-list button:hover { background:var(--ground); }
+.chapter-list button[aria-current] { background:var(--accent-bg); }
+.chapter-list button[aria-current] .nav-title { color:var(--accent); font-weight:700; }
+.nav-title { font-weight:600; }
+.chapter-state { font-size:.875rem; white-space:nowrap; color:var(--muted); }
+.chapter-state.correct { color:var(--good); font-weight:700; }
+.chapter-state.incorrect { color:var(--bad); font-weight:700; }
+article { max-width:48rem; }
+.question-jump { margin-top:.8rem; }
+.question-jump label { display:block; font-size:.875rem; font-weight:650; }
+.question-jump select {
+  width:100%; min-height:2.75rem; padding:.35rem .35rem;
+  background:var(--paper); border:1px solid var(--rule); border-radius:3px;
+}
+.question-top { border-bottom:1px solid var(--rule); padding-bottom:.35rem; }
+#current-chapter { font-weight:700; color:var(--accent); }
+#position { white-space:nowrap; }
+h2#question-title {
+  margin:.8rem 0 .55rem; font-size:clamp(1.35rem,4vw,1.85rem);
+  line-height:1.45; overflow-wrap:anywhere;
+}
+#stem { margin:0 0 1rem; white-space:pre-line; }
+fieldset { border:0; margin:0; padding:0; min-inline-size:0; }
+legend { margin-bottom:.45rem; font-size:.875rem; color:var(--muted); }
+.choices { border-top:1px solid var(--rule); }
+.choice {
+  display:grid; grid-template-columns:1.1rem 1.25rem minmax(0,1fr);
+  gap:.55rem; align-items:start; min-height:3rem; padding:.58rem .6rem;
+  border-bottom:1px solid var(--rule); cursor:pointer;
+}
+.choice:has(input:enabled):hover,.choice:has(input:checked:not(:disabled)) { background:var(--accent-bg); }
+.choice:has(input:focus-visible) {
+  outline:2px solid var(--accent);
+  outline-offset:-2px;
+}
+.choice:has(input:disabled) { cursor:default; }
+.choice input { margin:.37rem 0 0; accent-color:var(--bad); width:1rem; height:1rem; }
+.choice.correct { background:var(--good-bg); }
+.choice.incorrect { background:var(--bad-bg); }
+.choice-number { font-weight:700; color:var(--accent); }
+.choice:has(input:checked) :is(.choice-number,.choice-text) { color:var(--bad); }
+.choice-status { display:block; font-size:.875rem; font-weight:700; }
+.choice-status .correct-label { color:var(--good); }
+.choice-status .current-answer { color:var(--bad); }
+.actions { margin-top:1rem; flex-wrap:wrap; justify-content:flex-start; }
+.button {
+  border:1px solid var(--rule); border-radius:3px; background:var(--paper);
+  padding:.45rem .95rem; min-height:2.75rem; cursor:pointer;
+}
+.button:hover:not(:disabled) { background:var(--ground); }
+.primary { background:var(--accent); color:white; border-color:var(--accent); }
+.primary:hover:not(:disabled) { background:#1c3e5e; }
+button:disabled { cursor:default; opacity:.6; }
+.feedback { margin-top:1.4rem; border-top:1px solid var(--rule); padding-top:1rem; }
+.feedback h3,.feedback h4 { margin:0 0 .55rem; }
+.feedback h3 { font-size:1.2rem; font-weight:700; }
+#feedback-answer { color:var(--bad); font-weight:750; font-size:1.35rem; }
+.feedback p { margin:0 0 .9rem; }
+.answer-key { margin:0 0 .8rem; }
+.answer-key h4 {
+  margin-bottom:.12rem;
+  color:var(--good);
+  font-size:.875rem;
+  font-weight:700;
+}
+.answer-key p { font-weight:650; margin-bottom:0; }
+#answer-detail p { white-space:pre-line; }
+.result-correct { color:var(--good); }
+.result-incorrect { color:var(--bad); }
+.reasons,.sources { padding:0; margin:.3rem 0 1rem; border-top:1px solid var(--rule); }
+.reasons li,.sources li { border-bottom:1px solid var(--rule); padding:.45rem 0; }
+.reasons li {
+  display:grid; grid-template-columns:1.25rem minmax(0,1fr); gap:.55rem;
+}
+.reason-number { font-variant-numeric:tabular-nums; color:var(--muted); }
+.sources { overflow-wrap:anywhere; font-size:.875rem; }
+.sources li { display:grid; grid-template-columns:5.5em minmax(0,1fr); gap:.7rem; }
+.source-role { color:var(--muted); }
+.foot { margin:.85rem 0 0; color:var(--muted); font-size:.875rem; }
+[hidden] { display:none !important; }
+@media (max-width:49rem) {
+  .layout { grid-template-columns:minmax(0,1fr); gap:1.3rem; padding-top:1.2rem; }
+  nav { padding-right:0; }
+  .chapter-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .chapter-list li:nth-child(odd) { border-right:1px solid var(--rule); }
+}
+@media (max-width:24rem) {
+  .chapter-list button { flex-wrap:wrap; align-content:center; column-gap:.2rem; row-gap:0; }
+  .nav-title,.chapter-state { font-size:.875rem; }
+}
+</style>
+</head>
+<body>
+<header><div class="top"><p class="exam-name">中小企業M&amp;A実務能力・倫理検定試験</p><h1>章別一問一答</h1></div></header>
+<main class="layout">
+  <nav aria-label="章を選ぶ">
+    <div class="panel-top"><h2>章を選ぶ</h2><span id="progress-label" class="count"></span></div>
+    <progress id="progress" aria-label="回答済みの問題数"></progress>
+    <ul class="chapter-list" id="chapters"></ul>
+    <div class="question-jump" id="question-jump" hidden>
+      <label for="question-select">章内の問題を選ぶ</label>
+      <select id="question-select"></select>
+    </div>
+      <p><a id="pdf-download" rel="nofollow" download hidden>全73問のPDFをダウンロード（A4横）</a></p>
+  </nav>
+  <div>
+    <article aria-labelledby="question-title">
+      <div class="question-top"><span id="current-chapter"></span><span id="position"></span></div>
+      <h2 id="question-title" tabindex="-1"></h2>
+      <p id="stem"></p>
+      <form id="question-form">
+        <fieldset id="choice-fieldset"><legend id="choice-legend">答えを1つ選んでください</legend><div id="choices" class="choices"></div></fieldset>
+        <div class="actions">
+          <button class="button primary" id="check" type="submit" disabled>答えを確認</button>
+        </div>
+      </form>
+      <section class="feedback" id="feedback" aria-labelledby="feedback-title" hidden>
+        <h3 id="feedback-title" tabindex="-1"><span id="feedback-verdict"></span> · <strong id="feedback-answer"></strong></h3>
+        <div id="explanation">
+          <div class="answer-key">
+            <h4>判断の根拠</h4>
+            <p id="answer-lead"></p>
+          </div>
+          <div id="answer-detail" hidden></div>
+        </div>
+        <h4>各選択肢の解説</h4>
+        <ol class="reasons" id="reasons" role="list"></ol>
+        <h4>出典</h4>
+        <ul class="sources" id="sources" role="list"></ul>
+        <div class="actions">
+          <button class="button" id="retry" type="button">この問題を解き直す</button>
+          <button class="button primary" id="next" type="button" hidden>次の問題</button>
+        </div>
+      </section>
+    </article>
+    <p class="foot"><span id="edition">試作問題</span> · 令和8年度 · 法令・制度の基準日 2026年3月31日</p>
+    <noscript>問題を表示するにはJavaScriptを有効にしてください。</noscript>
+  </div>
+</main>
+<script src="./materials/question-data.js"></script>
+<script>
+"use strict";
+const {chapters, edition = "試作問題"} = globalThis.studyQuestionData;
+const questions = chapters.flatMap((chapter) => chapter.questions.map((entry, index) => ({
+  ...entry, chapter, chapterQuestionNumber: index + 1,
+})));
+const byId = (id) => document.getElementById(id);
+byId("edition").textContent = edition;
+const storageKey = "chusho-ma-study-2026-samples-v1";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(storageKey)) || {}; }
+  catch { return {}; }
+}
+const previousAnswers = loadAnswers();
+const answers = new Map(questions.flatMap(({question}) => {
+  const prior = previousAnswers[question.question_id];
+  return prior?.version === question.version && question.default_choice_order.includes(prior.choice)
+    ? [[question.question_id, prior]] : [];
+}));
+function saveAnswers() {
+  try { localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(answers))); }
+  catch { /* ブラウザーの保存が無効でも演習は続けられる。 */ }
+}
+let selected = 0;
+let retrying = false;
+function renderChapters() {
+  const list = byId("chapters");
+  list.replaceChildren();
+  for (const chapter of chapters) {
+    const entries = questions.filter((entry) => entry.chapter === chapter);
+    const finished = entries.filter(({question}) => answers.has(question.question_id));
+    const correct = finished.filter(({question}) => answers.get(question.question_id).choice === question.correct_choice_id);
+    const item = document.createElement("li");
+    const control = document.createElement("button");
+    control.type = "button";
+    if (questions[selected].chapter === chapter) control.setAttribute("aria-current", "true");
+    const label = document.createElement("span");
+    label.className = "nav-title";
+    label.textContent = chapter.title;
+    const status = document.createElement("span");
+    status.className = "chapter-state";
+    if (entries.length === 1) {
+      status.textContent = finished.length ? (correct.length ? "正解" : "不正解") : "未回答";
+    } else {
+      status.textContent = finished.length + "/" + entries.length + "問";
+    }
+    if (finished.length) status.classList.add(correct.length === finished.length ? "correct" : "incorrect");
+    control.append(label, status);
+    control.addEventListener("click", () => selectQuestion(questions.indexOf(entries[0])));
+    item.append(control);
+    list.append(item);
+  }
+  byId("progress-label").textContent = "回答済み " + answers.size + " / " + questions.length;
+  byId("progress").max = questions.length;
+  byId("progress").value = answers.size;
+  const entry = questions[selected];
+  const chooser = byId("question-select");
+  const first = selected - entry.chapterQuestionNumber + 1;
+  chooser.replaceChildren(...entry.chapter.questions.map((chapterEntry, index) => {
+    const option = document.createElement("option");
+    option.value = first + index;
+    option.textContent = `${index + 1}. ${chapterEntry.title}`;
+    option.selected = first + index === selected;
+    return option;
+  }));
+  byId("question-jump").hidden = entry.chapter.questions.length <= 1;
+}
+function selectQuestion(index) {
+  selected = index;
+  retrying = false;
+  render();
+  byId("question-title").focus();
+}
+function render() {
+  const entry = questions[selected];
+  const q = entry.question;
+  const attempted = retrying ? null : answers.get(q.question_id);
+  const correctNumber = q.default_choice_order.indexOf(q.correct_choice_id) + 1;
+  byId("current-chapter").textContent = entry.chapter.title;
+  byId("position").textContent =
+    `第${entry.chapterQuestionNumber}問 / 全${entry.chapter.questions.length}問`;
+  byId("question-title").textContent = entry.title;
+  byId("stem").textContent = q.stem;
+  byId("choices").replaceChildren();
+  q.default_choice_order.forEach((choice, index) => {
+    const label = document.createElement("label");
+    label.className = "choice";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "answer";
+    input.value = choice;
+    input.checked = attempted?.choice === choice;
+    const isCorrect = choice === q.correct_choice_id;
+    if (attempted && isCorrect) label.classList.add("correct");
+    if (input.checked && !isCorrect) label.classList.add("incorrect");
+    const number = document.createElement("span");
+    number.className = "choice-number";
+    number.textContent = index + 1;
+    const text = document.createElement("span");
+    const choiceText = document.createElement("span");
+    choiceText.className = "choice-text";
+    choiceText.textContent = q.choices[choice].text;
+    text.append(choiceText);
+    if (attempted && (isCorrect || input.checked)) {
+      const status = document.createElement("span");
+      status.className = "choice-status";
+      if (isCorrect) {
+        const correctLabel = document.createElement("span");
+        correctLabel.className = "correct-label";
+        correctLabel.textContent = "正答";
+        status.append(correctLabel);
+      }
+      if (input.checked) {
+        const currentAnswer = document.createElement("span");
+        currentAnswer.className = "current-answer";
+        currentAnswer.textContent = "あなたの回答";
+        if (isCorrect) status.append("・");
+        status.append(currentAnswer);
+      }
+      text.append(status);
+    }
+    label.append(input, number, text);
+    byId("choices").append(label);
+  });
+  byId("choice-fieldset").disabled = Boolean(attempted);
+  byId("choice-legend").textContent = attempted ? "選択肢" : "答えを1つ選んでください";
+  byId("check").disabled = true;
+  byId("check").hidden = Boolean(attempted);
+  byId("next").hidden = !attempted || selected >= questions.length - 1;
+  byId("feedback").hidden = !attempted;
+  if (attempted) {
+    const correct = attempted.choice === q.correct_choice_id;
+    byId("feedback-verdict").textContent = correct ? "正解" : "不正解";
+    byId("feedback-verdict").className = correct ? "result-correct" : "result-incorrect";
+    byId("feedback-answer").textContent = `正答 ${correctNumber}`;
+    const [lead, ...details] = q.explanation.split("\n\n");
+    byId("answer-lead").textContent = lead;
+    byId("answer-detail").replaceChildren(...details.map((text) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      return paragraph;
+    }));
+    byId("answer-detail").hidden = details.length === 0;
+    byId("reasons").replaceChildren(...q.default_choice_order.map((choice, index) => {
+      const item = document.createElement("li");
+      const number = document.createElement("span");
+      number.className = "reason-number";
+      number.textContent = (index + 1) + ".";
+      const explanation = document.createElement("span");
+      const verdict = choice === q.correct_choice_id ? "正しい。" : "誤り。";
+      explanation.textContent = verdict + q.choices[choice].explanation;
+      item.append(number, explanation);
+      return item;
+    }));
+    byId("sources").replaceChildren(...q.citations.map((citation) => {
+      const item = document.createElement("li");
+      const role = document.createElement("span");
+      role.className = "source-role";
+      role.textContent = citation.role === "範囲" ? "出題範囲" : "正誤の根拠";
+      const link = document.createElement("a");
+      link.href = entry.sourceLinks[citation.source_id];
+      link.textContent = citation.role === "範囲"
+        ? "出題科目詳細 " + citation.locator : citation.locator;
+      item.append(role, link);
+      return item;
+    }));
+  }
+  renderChapters();
+}
+byId("question-form").addEventListener("change", () => { byId("check").disabled = false; });
+byId("question-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const answer = new FormData(event.currentTarget).get("answer");
+  const {question} = questions[selected];
+  if (!question.default_choice_order.includes(answer)) return;
+  answers.set(question.question_id, {choice: answer, version: question.version});
+  saveAnswers();
+  retrying = false;
+  render();
+  byId("feedback-title").focus();
+});
+byId("retry").addEventListener("click", () => {
+  retrying = true;
+  render();
+  byId("choices").querySelector("input").focus();
+});
+byId("question-select").addEventListener("change", (event) => selectQuestion(Number(event.target.value)));
+byId("next").addEventListener("click", () => selectQuestion(selected + 1));
+render();
+</script>
+</body>
+</html>
